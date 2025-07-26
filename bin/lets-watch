@@ -147,7 +147,7 @@ fi
 
 MEDIA_PLAYER="${MEDIA_PLAYER:-${DEFAULT_MEDIA_PLAYER}}"
 
-PLUGIN="$1"
+PLUGIN="${1:-local-media}"
 
 if [[ -z "$PLUGIN" ]]; then
   echo "No plugin specified!"
