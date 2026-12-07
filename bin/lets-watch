@@ -184,7 +184,7 @@ mkdir -p "$TMP_DIR"
 declare TMP_PLAYLIST
 TMP_PLAYLIST="${TMP_DIR}/playlist-$(lw_gen_random_tag).m3u"
 
-echo "${MEDIA_SELECTION[@]}" >"$TMP_PLAYLIST"
+printf '%s\n' "${MEDIA_SELECTION[@]}" >"$TMP_PLAYLIST"
 
 echo "Enqueued media:"
 echo "--------------"
