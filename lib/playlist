@@ -26,11 +26,17 @@ lw_select_media() {
     return 1
   fi
 
-  if [[ ${selected_line_num} -eq 1 ]]; then
-    media_selection=("${playlist_file}")
-  else
-    IFS=$'\n' media_selection=("$(tail -n+"${selected_line_num}" "$playlist_file" | sed '/^\s*#/d;/^\s*$/d')")
-  fi
+  while read -r line; do
+    sanitized_line="${line// /}"
 
-  echo "${media_selection[@]}"
+    if [[ -z "${sanitized_line}" ]]; then
+      continue
+    fi
+
+    if [[ ${sanitized_line} =~ ^# ]]; then
+      continue
+    fi
+
+    media_selection+=("${line}")
+  done < <(tail -n+"${selected_line_num}" "$playlist_file")
 }
