@@ -10,7 +10,7 @@ lw_select_media() {
     return 1
   fi
 
-  raw_selection="$(find "${media_dirs[@]}" -type f | fzf -m -d '/' --with-nth=-1)"
+  raw_selection="$(find "${media_dirs[@]}" -type f | sort | grep -v '\.part$' | fzf -m -d '/' --with-nth=-1)"
 
   if [[ -z ${raw_selection} ]]; then
     echo "No media selected!" >&2
